@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techco Easter Prize Flip</title>
+<style>
+body{margin:0;font-family:Arial;color:white;text-align:center;background:url('background.png') center/cover no-repeat fixed;}
+.overlay{background:rgba(0,0,0,0.7);min-height:100vh;padding:20px;}
+.logo{width:420px;max-width:90%;}
+.container{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-top:40px;}
+.card{width:160px;height:220px;perspective:1000px;cursor:pointer;}
+.inner{width:100%;height:100%;transform-style:preserve-3d;transition:0.6s;}
+.card.flipped .inner{transform:rotateY(180deg);}
+.front,.back{position:absolute;width:100%;height:100%;border-radius:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;backface-visibility:hidden;}
+.front{background:#f2c94c;color:#0b3d2e;}
+.back{background:#27ae60;transform:rotateY(180deg);}
+.bunny-img{width:80px;animation:bunnyBounce 2.2s ease-in-out infinite;}
+@keyframes bunnyBounce{0%,100%{transform:translateY(0);}25%{transform:translateY(-6px);}50%{transform:translateY(0);}75%{transform:translateY(-3px);}}
+.hidden{opacity:0;pointer-events:none;}
+input,button{padding:10px;margin:6px;border-radius:6px;border:none;}
+button{background:#f2c94c;font-weight:bold;cursor:pointer;}
+#game{display:none;}
+</style>
+</head>
+<body>
+<div class="overlay">
+
+<img src="techco-logo.png" class="logo">
+
+<h1>Pick a Card & Win</h1>
+<p>Wishing everyone a happy Easter holiday!</p>
+
+<div id="form">
+<input id="name" placeholder="Company Name"><br>
+<input id="email" placeholder="Email"><br>
+<button onclick="start()">Start</button>
+</div>
+
+<div id="game">
+<div class="container">
+
+<div class="card" data="R100 Discount">
+<div class="inner">
+<div class="front">
+<img src="bunny.png" class="bunny-img">
+Card 1
+</div>
+<div class="back">R100 Discount</div>
+</div>
+</div>
+
+<div class="card" data="R150 Discount">
+<div class="inner">
+<div class="front">
+<img src="bunny.png" class="bunny-img">
+Card 2
+</div>
+<div class="back">R150 Discount</div>
+</div>
+</div>
+
+<div class="card" data="R50 Discount">
+<div class="inner">
+<div class="front">
+<img src="bunny.png" class="bunny-img">
+Card 3
+</div>
+<div class="back">R50 Discount</div>
+</div>
+</div>
+
+<div class="card" data="R200 Discount">
+<div class="inner">
+<div class="front">
+<img src="bunny.png" class="bunny-img">
+Card 4
+</div>
+<div class="back">R200 Discount</div>
+</div>
+</div>
+
+</div>
+
+<h2 id="result"></h2>
+
+<a id="wa" target="_blank"><button>Claim Prize on WhatsApp</button></a>
+
+<div style="margin-top:20px;font-size:12px;">
+Sales@tpeng.co.za<br>
+T’s & C’s apply
+</div>
+
+</div>
+
+</div>
+
+<script>
+function start(){
+if(!name.value||!email.value){alert("Enter details");return;}
+form.style.display="none";
+game.style.display="block";
+}
+
+let picked=false;
+
+document.querySelectorAll('.card').forEach(c=>{
+c.onclick=()=>{
+if(picked)return;
+picked=true;
+
+c.classList.add('flipped');
+
+document.querySelectorAll('.card').forEach(o=>{
+if(o!==c)o.classList.add('hidden');
+});
+
+let prize=c.getAttribute('data');
+result.innerText="You won "+prize;
+
+wa.href="https://wa.me/27615419927?text=I won "+prize;
+};
+});
+</script>
+
+</body>
+</html>
